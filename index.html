@@ -4,57 +4,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0a1f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
-    <title>Conversor Dolar/Euro</title>
+    <title>Conversor de Moedas</title>
 </head>
 
 <body>
-    <img class="logo" src="assets/logo.gif" alt="gif-logo">
+    <div class="bg" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
 
-    <main>
-        <label for="">
-            Converter <b>de</b>
-            <select>
-                <option>R$ Real Brasileiro</option>
-            </select>
-        </label>
+    <header class="topbar">
+        <a class="brand" href="./">
+            <img class="logo" src="assets/logo.svg" alt="">
+            <span>Conversor<b>.</b></span>
+        </a>
+        <div class="status-pill loading" role="status">
+            <span class="dot"></span>
+            <span class="status-text">Carregando…</span>
+        </div>
+    </header>
 
-        <label>
-            Converter <b>para</b>
-            <select class="currency-select">
-                <option value="dolar">U$ Dólar Americano</option>
-                <option value="euro">€ Euro</option>
-                <option value="libra">£ Libra</option>
-                <option value="bitcoin">Bitcoin</option>
-            </select>
-        </label> 
-
-        <label>
-            <b>Valor</b>
-            <input class="input-currency" placeholder="R$10.000,00">
-        </label>
-
-        <button class="convert-button">Converter</button>
-
-        <section>
-            <div class="currency-box">
-                <img src="assets/brasil.png" alt="moeda-a-converter">
-                <p class="currency">Real</p>
-                <p class="currency-value-to-convert">R$ 0,00</p>
-            </div>
-
-            <img class="arrow" src="assets/seta.png" alt="seta">
-
-            <div class="currency-box">
-                <img class="currency-img" src="assets/usa.png" alt="moeda-convertida">
-                <p class="currency" id="currency-name">Dólar americano</p>
-                <p class="currency-value">U$ 0,00</p>
-            </div>
+    <div class="page">
+        <section class="hero">
+            <h1>Converta moedas <span>em tempo real</span></h1>
+            <p>Cotações atualizadas a cada minuto para as principais moedas do mundo e criptomoedas.</p>
         </section>
 
-    </main>
+        <div class="layout">
+            <!-- Conversor -->
+            <main class="card converter" id="converter">
+                <div class="panel" id="from-panel">
+                    <div class="panel-head">
+                        <label for="amount-input">Você converte</label>
+                        <span class="panel-currency" id="from-name"></span>
+                    </div>
+                    <div class="amount-row">
+                        <input id="amount-input" class="amount" inputmode="numeric" autocomplete="off"
+                            aria-describedby="from-name">
+                        <div class="picker" data-role="from"></div>
+                    </div>
+                    <div class="chips" aria-label="Valores rápidos"></div>
+                </div>
 
+                <div class="swap-row">
+                    <button type="button" class="swap-button" title="Inverter moedas" aria-label="Inverter moedas">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="panel panel-result" id="to-panel">
+                    <div class="panel-head">
+                        <span>Você recebe</span>
+                        <span class="panel-currency" id="to-name"></span>
+                    </div>
+                    <div class="amount-row">
+                        <output class="amount result" id="amount-output" aria-live="polite">0,00</output>
+                        <div class="picker" data-role="to"></div>
+                    </div>
+                    <button type="button" class="copy-button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="12" height="12" rx="2" />
+                            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                        </svg>
+                        <span>Copiar valor</span>
+                    </button>
+                </div>
+
+                <div class="rate-bar">
+                    <div class="rate-main">
+                        <span class="rate-text"></span>
+                        <span class="change"></span>
+                    </div>
+                    <span class="rate-updated"></span>
+                </div>
+            </main>
+
+            <!-- Cotações -->
+            <aside class="card market">
+                <div class="market-head">
+                    <h2>Cotações</h2>
+                    <span>Valor de 1 unidade em <b id="market-base">BRL</b></span>
+                </div>
+                <ul class="market-list"></ul>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="footer">
+        Cotações via <a href="https://docs.awesomeapi.com.br/api-de-moedas" target="_blank" rel="noopener">AwesomeAPI</a>
+        · Valores apenas informativos
+    </footer>
+
+    <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 
 </html>
