@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Logo do conversor de moedas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9ebf1"/>
+      <stop offset="100%" stop-color="#e9ebf1"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c83ff"/>
+      <stop offset="100%" stop-color="#a5abff"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .spin {
+      transform-origin: 60px 60px;
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .sym {
+      font: 700 40px "Poppins", "Segoe UI", Arial, sans-serif;
+      fill: url(#bg);
+      text-anchor: middle;
+      dominant-baseline: central;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cycle 7.5s ease-in-out infinite;
+    }
+    .s2 { animation-delay: 1.5s; }
+    .s3 { animation-delay: 3s; }
+    .s4 { animation-delay: 4.5s; }
+    .s5 { animation-delay: 6s; }
+
+    @keyframes cycle {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.6); }
+      4%   { opacity: 1; transform: translateY(0) scale(1); }
+      16%  { opacity: 1; transform: translateY(0) scale(1); }
+      20%  { opacity: 0; transform: translateY(-10px) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.6); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin, .sym { animation: none; }
+      .s1 { opacity: 1; }
+    }
+  </style>
+
+  <!-- setas de troca girando -->
+  <g class="spin" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 14 A46 46 0 0 1 104 52"/>
+    <path d="M96 46 L104 54 L110 44"/>
+    <path d="M60 106 A46 46 0 0 1 16 68"/>
+    <path d="M24 74 L16 66 L10 76"/>
+  </g>
+
+  <!-- símbolos alternando -->
+  <text class="sym s1" x="60" y="60">R$</text>
+  <text class="sym s2" x="60" y="60">$</text>
+  <text class="sym s3" x="60" y="60">€</text>
+  <text class="sym s4" x="60" y="60">£</text>
+  <text class="sym s5" x="60" y="60">₿</text>
+</svg>
